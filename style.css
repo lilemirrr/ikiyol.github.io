@@ -1,0 +1,376 @@
+
+:root{
+  --bg-deep: #0A1929;
+  --bg-primary: #112240;
+  --bg-card: #1C335A;
+
+  --accent-primary: #00A3FF;
+  --accent-success: #00FF8C;
+  --accent-danger: #FF4080;
+
+  --text-high: rgba(255,255,255,0.98);
+  --text-muted: rgba(255,255,255,0.7);
+  --border-soft: rgba(255,255,255,0.1);
+
+  --radius: 16px;
+  --gap: 20px;
+  --min-withdrawal: 60.00;
+}
+
+/* Ana Yapı ve Geçişler */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Inter', sans-serif;background: linear-gradient(135deg, var(--bg-deep), var(--bg-primary));color:var(--text-high);-webkit-font-smoothing:antialiased; transition: all 0.35s;}
+body{display:flex;align-items:center;justify-content:center;padding:24px}
+
+.page{width:100%;max-width:1100px;position:relative}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:34px;}
+.logo{
+  margin:0;color:var(--accent-primary);font-weight:900;letter-spacing:1px;font-size:2.0rem;
+  text-shadow: 0 0 10px rgba(0, 163, 255, 0.3);
+  line-height: 1.2;
+}
+.subtitle{margin:6px 0 0;color:var(--text-muted);font-size:1.0rem;font-weight: 300;}
+
+/* maintenance banner */
+.maintenance-banner {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  background: linear-gradient(90deg, #FFB199, #FF7A9A);
+  color: #08121a;
+  padding: 12px 16px;
+  border-radius: 10px;
+  z-index: 3000;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  display: none;
+  gap: 12px;
+}
+.maintenance-reason { font-weight: 700; }
+.maintenance-sub { font-size: 0.95rem; color: rgba(8,18,26,0.85); }
+
+/* announcement banner (yeni) */
+.announcement-banner {
+  position: fixed;
+  top: 68px; /* below maintenance banner */
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  background: linear-gradient(90deg, #0bdfff, #00ffb2);
+  color: #021122;
+  padding: 12px 16px;
+  border-radius: 10px;
+  z-index: 2900;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+  display: none;
+  gap: 12px;
+}
+.announcement-title { font-weight: 800; font-size: 1rem; }
+.announcement-msg { font-size: 0.95rem; margin-top:4px; color: rgba(2,17,34,0.9); }
+
+/* make announcement close button more touch-friendly */
+.announcement-banner button {
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+/* KART STİLİ */
+.card{
+  background: var(--bg-primary);
+  border-radius:var(--radius);
+  padding:22px;
+  border: 1px solid var(--border-soft);
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.45),
+    0 0 8px rgba(0, 163, 255, 0.04);
+  transition: all 0.25s;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.6), 0 0 12px rgba(0, 163, 255, 0.08);
+}
+
+/* ANA İÇERİK DÜZENİ (GRID DASHBOARD) */
+#mainContent {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr; /* Desktop görünümü */
+  gap: var(--gap);
+}
+#adminPanelView {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: 0 12px;
+}
+.left-panel, .right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+/* 1. Profil ve Avatar */
+.avatar{
+  width:88px;height:88px;border-radius:12px; display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;background: linear-gradient(135deg, rgba(0,163,255,0.12), rgba(0,255,140,0.06)); color:var(--text-high);
+}
+
+/* 2. Bakiye Sayaçları */
+.meter{
+  display:flex;flex-direction: column; gap: 10px; border-radius: 12px; overflow: hidden; margin-bottom: 8px;
+}
+.value{
+  padding:14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.clicks, .money{ font-size:2.0rem; line-height:1; font-weight:700; color:var(--accent-primary); }
+
+/* progress bars for limits */
+.progressRow { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.progressLabel { font-size:0.82rem; color:var(--text-muted); display:flex; justify-content:space-between; }
+.progress {
+  height:10px; background: rgba(255,255,255,0.04); border-radius:8px; overflow:hidden;
+}
+.progress .fill { height:100%; background: linear-gradient(90deg,var(--accent-primary),var(--accent-success)); width:0%; transition: width .25s ease; }
+
+.badge { display:inline-block; padding:4px 8px; border-radius:8px; font-size:0.8rem; background: rgba(255,255,255,0.03); color:var(--text-muted); }
+
+.premium-badge { background: linear-gradient(90deg,#FFD400,#FF9A00); color:#08121a; font-weight:700; }
+
+.coupon-active-badge { background: linear-gradient(90deg,#7be3ff,#00ffd1); color:#021122; font-weight:700; padding:6px 10px; border-radius:10px; }
+
+/* 3. Tıkla Butonu (CTA) */
+.cta {
+    padding: 20px;
+    font-size: 1.15rem;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--accent-primary), #00C2FF);
+    color: #020926;
+    border: none;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s;
+    box-shadow: 0 8px 24px rgba(0,163,255,0.12);
+}
+.cta:active{ transform: translateY(1px) scale(0.995); }
+.cta[disabled]{ opacity: 0.6; filter: grayscale(.2); cursor: not-allowed; box-shadow:none; }
+
+/* 4. Form Stilleri */
+.payform {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+.payform .withdrawalBtn, .payform .withdrawal-info, .payform .smallNote {
+    grid-column: span 2;
+}
+.ibanRow {
+  display: flex;
+  align-items: center;
+}
+.clearIbanBtn {
+  margin-left: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  color: var(--text-high);
+  cursor: pointer;
+}
+
+/* 5. Auth/Admin Stilleri */
+.admin-link{
+  position: absolute;top: 10px;left: 50%; transform: translateX(-50%); font-weight: 700; color:var(--text-muted);
+}
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+.admin-controls .field{flex: 1 1 calc(20% - 12px);}
+
+/* table styles */
+table { width: 100%; border-collapse: collapse; color: var(--text-high); }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.04); font-size:0.95rem; }
+th { color: var(--text-muted); font-weight:600; font-size:0.85rem; }
+.action-cell button { margin-right: 6px; padding:6px 8px; border-radius:8px; border:none; cursor:pointer; }
+
+/* admin announcement list scroll on small screens */
+#adminAnnouncementList { max-height: 240px; overflow:auto; padding-right:8px; }
+
+/* toast */
+.toast {
+  position: fixed; right: 20px; bottom: 20px; min-width: 220px; max-width: 360px;
+  background: rgba(10,20,40,0.95); color: var(--text-high); padding: 12px 16px; border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 2000; border: 1px solid rgba(255,255,255,0.03);
+  display: flex; gap: 12px; align-items: center;
+}
+.toast.success { border-left: 6px solid var(--accent-success); }
+.toast.error { border-left: 6px solid var(--accent-danger); }
+
+/* ====================================================== */
+/* ============= MOBİL UYUMLULUK BAŞLANGICI ============= */
+/* ====================================================== */
+
+/* Tablet ve Büyük Telefonlar (Max 1000px) */
+@media (max-width:1000px){
+    body{padding:16px;}
+    .page{max-width: 900px;}
+
+    /* Ana içerik tek sütun */
+    #mainContent {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .left-panel { order: 1; }
+    .right-panel { order: 2; }
+
+    /* Formlar tek sütun */
+    .payform {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .payform .field, .payform .ibanBlock {
+        grid-column: span 1;
+    }
+    .payform .withdrawalBtn, .payform .withdrawal-info, .payform .smallNote {
+        grid-column: span 1;
+    }
+
+    .value{
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .clicks, .money { font-size: 1.8rem;}
+    /* announcement banner on smaller screens: reduce size and stack */
+    .announcement-banner {
+      top: calc(56px + 6px);
+      width: calc(100% - 24px);
+      padding: 10px;
+      font-size: 0.95rem;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .announcement-banner > div { flex-direction: column; gap: 8px; }
+}
+
+/* Küçük Telefonlar (Max 480px) */
+@media (max-width:480px){
+  body{padding:10px}
+  .header{margin-bottom:26px;}
+  .logo{font-size: 1.4rem;}
+  .subtitle{font-size: 0.85rem;}
+
+  .card{padding:16px; border-radius: 12px;}
+  .avatar{width:56px;height:56px; font-size: 1.2rem;}
+  .name{font-size: 1.2rem;}
+
+  .cta{font-size: 1rem; padding: 14px;}
+
+  .clicks, .money { font-size: 1.5rem;}
+
+  /* Admin controls full-width fields for better mobile usability */
+  .admin-controls { gap:10px; }
+  .admin-controls .field { flex: 1 1 100%; min-width: 100%; }
+
+  /* Coupon creation form: make inputs wrap nicely */
+  #couponList, #adminAnnouncementList { font-size: 0.9rem; }
+
+  /* Make admin buttons full width for touch */
+  .admin-controls button { width: 100%; }
+
+  /* Announcement banner more compact */
+  .announcement-banner { top: 64px; padding: 10px; font-size: 0.92rem; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); }
+  .announcement-banner .announcement-title { font-size: 0.98rem; }
+  .announcement-banner .announcement-msg { font-size: 0.9rem; }
+
+  /* Make announcement close easier to tap */
+  .announcement-banner button { padding: 10px 12px; }
+}
+
+/* extra small screens - ensure admin modal and overlays adapt */
+@media (max-width:360px) {
+  .admin-link { font-size: 0.85rem; top:8px; }
+  .announcement-banner { padding:8px; font-size:0.88rem; }
+}
+/* CANLI CHAT STİLLERİ */
+.chat-section {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 20px;
+  border: 1px solid var(--border-soft);
+}
+
+.chat-messages {
+  height: 320px;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 0.94rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 3px;
+}
+
+.chat-message {
+  background: rgba(255,255,255,0.07);
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 85%;
+  align-self: flex-start;
+  word-wrap: break-word;
+}
+
+.chat-message.me {
+  align-self: flex-end;
+  background: linear-gradient(90deg, #00A3FF, #00C2FF);
+  color: #020926;
+}
+
+.chat-message span.username {
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-right: 6px;
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 8px;
+}
+
+#chatInput {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-deep);
+  color: var(--text-high);
+  font-size: 0.95rem;
+}
+
+#chatSendBtn {
+  padding: 0 18px;
+  background: var(--accent-primary);
+  color: #020926;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
